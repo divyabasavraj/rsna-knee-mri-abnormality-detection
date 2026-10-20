@@ -1,0 +1,26 @@
+# Competition data and anything derived from it (Kaggle rules: no redistribution)
+data/
+*.npz
+*.dcm
+
+# Trained weights and run outputs (hundreds of MB; they live in a private Kaggle dataset)
+models/
+*.pt
+*.pth
+
+# Build folders that kaggle/push_*.sh regenerate before every upload
+kaggle/code_dataset/
+kaggle/models_dataset/
+
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local tooling and OS clutter
+.claude/
+CLAUDE.md
+.DS_Store
+*.textClipping
+notebooks/

@@ -1,0 +1,18 @@
+{
+  "id": "divyabasavraj25/rsna-knee-infer",
+  "title": "RSNA Knee Infer",
+  "code_file": "infer_notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "divyabasavraj25/rsna-knee-code",
+    "divyabasavraj25/rsna-knee-models"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": []
+}

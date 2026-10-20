@@ -1,0 +1,20 @@
+{
+  "id": "divyabasavraj25/rsna-knee-train",
+  "title": "RSNA Knee Train",
+  "code_file": "train_notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "divyabasavraj25/rsna-knee-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "divyabasavraj25/rsna-knee-preprocess",
+    "divyabasavraj25/rsna-knee-preprocess384-s0",
+    "divyabasavraj25/rsna-knee-preprocess384-s1",
+    "divyabasavraj25/rsna-knee-preprocess384-s2"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "divyabasavraj25/rsna-knee-train-exp",
+  "title": "RSNA Knee Train Exp",
+  "code_file": "train_notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "divyabasavraj25/rsna-knee-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "divyabasavraj25/rsna-knee-preprocess"
+  ]
+}

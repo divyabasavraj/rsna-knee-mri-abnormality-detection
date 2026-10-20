@@ -1,0 +1,15 @@
+{
+  "id": "divyabasavraj25/rsna-knee-relabel",
+  "title": "RSNA Knee Relabel",
+  "code_file": "relabel_notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": []
+}

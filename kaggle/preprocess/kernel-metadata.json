@@ -1,0 +1,17 @@
+{
+  "id": "divyabasavraj25/rsna-knee-preprocess",
+  "title": "RSNA Knee Preprocess",
+  "code_file": "preprocess_notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "divyabasavraj25/rsna-knee-code"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "kernel_sources": []
+}
