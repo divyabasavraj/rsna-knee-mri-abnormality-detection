@@ -941,6 +941,12 @@ Later the same day another website submit (57429306, a v10 rerun, pending) came 
 the notebook on the hidden test set. **Select** is the separate checkbox that picks the 2 finals.
 **User selected v10 (57397495) + v9 (57389497) on the website on 10-20. Competition work DONE.**
 
+*Also 10-20:* put the project on GitHub (private until the 10-22 deadline, then public):
+github.com/divyabasavraj/rsna-knee-mri-abnormality-detection. Added a README (approach, results,
+what didn't work), requirements, MIT license, `.gitignore`. Left out: competition data, labels,
+model weights and the sample MRI image (Kaggle rules forbid redistributing competition data).
+This log moved from `PROJECT_LOG.md` to `docs/JOURNAL.md`, and the pipeline scripts moved to `scripts/`.
+
 ---
 
 ### 2026-10-19 (Days 27–30 in one session) — the second seed pays off on OOF; two submissions
