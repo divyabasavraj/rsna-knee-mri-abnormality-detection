@@ -919,7 +919,7 @@ status ERROR means the session was killed from outside, not that the code crashe
 ### 2026-10-22 (after the competition) — a 3D viewer for the portfolio
 
 Built an interactive 3D page of three training knees (two with radiologist gold labels, one with an
-LLM report label): https://claude.ai/artifact/KGGomEccMEVcSFanQMny7D (private until I share it).
+LLM report label).
 - It shows the **exact model input** (32 × 256 × 256 npz per plane), not the raw DICOM, so it explains
   what the network actually sees.
 - Each slice sits at its **true position in the scanner**. From the DICOM headers: ImagePositionPatient
