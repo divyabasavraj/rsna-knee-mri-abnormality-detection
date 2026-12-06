@@ -916,6 +916,36 @@ quota that expires at the 10-10 reset. We need a second backbone for the Day 23 
 before the 12 h kill" guard was there, but it measured from the wrong moment. Also: an empty log with
 status ERROR means the session was killed from outside, not that the code crashed.
 
+### 2026-10-22 (after the competition) — a 3D viewer for the portfolio
+
+Built an interactive 3D page of three training knees (two with radiologist gold labels, one with an
+LLM report label): https://claude.ai/artifact/KGGomEccMEVcSFanQMny7D (private until I share it).
+- It shows the **exact model input** (32 × 256 × 256 npz per plane), not the raw DICOM, so it explains
+  what the network actually sees.
+- Each slice sits at its **true position in the scanner**. From the DICOM headers: ImagePositionPatient
+  (top-left corner), ImageOrientationPatient (row and column directions), PixelSpacing × Rows/Cols
+  (field of view). The corners are resampled to 32 slices with the same linear interpolation
+  `resize_volume` uses. So the sagittal, coronal and axial series line up as one knee (their centres
+  land within ~15 mm of each other).
+- Volume mode: all 96 slices drawn as see-through planes with additive blending, where brightness above a
+  threshold sets opacity. Fat-suppressed PD makes fluid brightest, so effusions glow. Slice stack mode:
+  the frames plus one opaque slice per plane, with a "spread" slider that fans the stack apart.
+- The side panel shows convnext_tiny_4fold **out-of-fold** probabilities against the label for each knee,
+  plus the preprocessing pipeline with that study's real raw shapes and series names.
+- Build script (scratchpad, not in the repo): writes 8 × 4 JPEG atlases per plane + geometry JSON.
+
+- **Network view (added the same day):** the page also draws the model as a 3D CNN diagram, using the
+  real forward pass. For each knee I loaded the fold model that held it out, then used forward hooks to
+  record the 4 ConvNeXt stage outputs and the softmax attention weights. The probabilities matched the
+  saved OOF csv exactly, which proves the replay is faithful. One lane per plane: 32-slice stack (each
+  slice lit by its attention) → 2.5D input (k−1, k, k+1) → stage 1–4 feature maps (8 most active
+  channels of the top-attention slice; 96×64² → 768×8²) → 32 attention bars → 768-d vector → concat
+  2304 → 12 outputs.
+- What it showed: attention piles onto the middle slices (the joint line). The outer slices usually get under 1% each.
+
+**Lesson:** LPS patient coordinates (x = Left, y = Posterior, z = Superior) map to a y-up 3D scene as
+(x, z, −y). That's a proper rotation, so left and right don't get mirrored.
+
 ### 2026-10-20 (Day 30) — two seeds win the public LB
 
 **infer v10 (two convnext seeds, 0.5 / 0.5) scored LB 0.916**, the best so far (convnext alone 0.915,
@@ -1256,6 +1286,11 @@ Budget: ~30 GPU hours/week on Kaggle. A 4-fold resnet18 run ≈ 5–8 h; convnex
 
 ## 6. Interview talking points (how I'd explain this project)
 
+- **"Can you show me the data?"** I open my 3D viewer: the three MRI planes of one knee, each slice placed
+  in scanner space from its DICOM geometry, next to the model's 12 out-of-fold probabilities. It shows that
+  I understand the input as physical anatomy (mm, orientation, slice spacing), not only as tensors.
+  Then I switch to the network view: the same knee going through the real model, layer by layer, with
+  the attention weights showing which slices it relied on.
 - **"Walk me through it."** Weak labels from reports → compact 3-plane volumes → 2.5D CNN with
   attention-MIL per plane → 4-fold CV → offline ensemble inference. First submission 0.852 AUC.
 - **"Tell me about a run that failed."** My 384 px run scored 0.50 (pure guessing). I didn't assume the
