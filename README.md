@@ -7,6 +7,10 @@ competition on Kaggle (Sept–Oct 2026).
 **Final public leaderboard: 0.916 macro ROC AUC.** That's an ensemble of two ConvNeXt-Tiny models
 trained with different random seeds, each with 4 cross-validation folds.
 
+<p align="center">
+  <img src="docs/images/knee-mri-pipeline.svg" width="100%" alt="Animated model pipeline: knee MRI slices are scanned, pass through a ConvNeXt CNN and attention pooling, and become probabilities for 12 knee abnormalities" />
+</p>
+
 | | |
 |---|---|
 | **Input** | one knee MRI study (~5 DICOM series: sagittal, coronal and axial sequences) |
